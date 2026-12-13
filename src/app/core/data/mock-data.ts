@@ -7,7 +7,7 @@ import type {
   Review,
 } from '../models/models';
 
-const img = (n: number) => `/assets/products/p${String(n).padStart(2, '0')}.jpg`;
+const img = (n: number) => `assets/products/p${String(n).padStart(2, '0')}.jpg`;
 
 function slugify(value: string): string {
   return value
@@ -106,16 +106,16 @@ export const PRODUCTS: Product[] = seeds.map((seed, index) => {
 });
 
 export const CATEGORIES: Category[] = [
-  { name: 'Music', slug: 'music', image: '/assets/categories/music.png', count: 8, subcategories: ['Guitars', 'Keyboards', 'Drums', 'Accessories'] },
-  { name: "Men's Fashion", slug: 'mens-fashion', image: '/assets/categories/mens-fashion.png', count: 24, subcategories: ['Clothing', 'Shoes', 'Accessories', 'Sportswear'] },
-  { name: "Women's Fashion", slug: 'womens-fashion', image: '/assets/categories/womens-fashion.png', count: 36, subcategories: ['Clothing', 'Shoes', 'Bags', 'Accessories'] },
-  { name: 'SuperMarket', slug: 'supermarket', image: '/assets/categories/supermarket.png', count: 18, subcategories: ['Cooking Supplies', 'Snacks', 'Beverages', 'Fresh Food'] },
-  { name: 'Baby & Toys', slug: 'baby-toys', image: '/assets/categories/baby-toys.png', count: 12, subcategories: ['Diapers', 'Toys', 'Feeding', 'Baby Care'] },
-  { name: 'Home', slug: 'home', image: '/assets/categories/home.png', count: 22, subcategories: ['Appliances', 'Kitchen', 'Decor', 'Furniture'] },
-  { name: 'Books', slug: 'books', image: '/assets/categories/books.png', count: 14, subcategories: ['Children', 'Fiction', 'Education', 'Business'] },
-  { name: 'Beauty & Health', slug: 'beauty-health', image: '/assets/categories/beauty-health.png', count: 26, subcategories: ['Skincare', 'Haircare', 'Fragrance', 'Personal Care'] },
-  { name: 'Mobiles', slug: 'mobiles', image: '/assets/categories/mobiles.png', count: 19, subcategories: ['Smartphones', 'Chargers', 'Cases', 'Accessories'] },
-  { name: 'Electronics', slug: 'electronics', image: '/assets/categories/electronics.png', count: 32, subcategories: ['Audio', 'Cameras', 'Gaming', 'Computers'] },
+  { name: 'Music', slug: 'music', image: 'assets/categories/music.png', count: 8, subcategories: ['Guitars', 'Keyboards', 'Drums', 'Accessories'] },
+  { name: "Men's Fashion", slug: 'mens-fashion', image: 'assets/categories/mens-fashion.png', count: 24, subcategories: ['Clothing', 'Shoes', 'Accessories', 'Sportswear'] },
+  { name: "Women's Fashion", slug: 'womens-fashion', image: 'assets/categories/womens-fashion.png', count: 36, subcategories: ['Clothing', 'Shoes', 'Bags', 'Accessories'] },
+  { name: 'SuperMarket', slug: 'supermarket', image: 'assets/categories/supermarket.png', count: 18, subcategories: ['Cooking Supplies', 'Snacks', 'Beverages', 'Fresh Food'] },
+  { name: 'Baby & Toys', slug: 'baby-toys', image: 'assets/categories/baby-toys.png', count: 12, subcategories: ['Diapers', 'Toys', 'Feeding', 'Baby Care'] },
+  { name: 'Home', slug: 'home', image: 'assets/categories/home.png', count: 22, subcategories: ['Appliances', 'Kitchen', 'Decor', 'Furniture'] },
+  { name: 'Books', slug: 'books', image: 'assets/categories/books.png', count: 14, subcategories: ['Children', 'Fiction', 'Education', 'Business'] },
+  { name: 'Beauty & Health', slug: 'beauty-health', image: 'assets/categories/beauty-health.png', count: 26, subcategories: ['Skincare', 'Haircare', 'Fragrance', 'Personal Care'] },
+  { name: 'Mobiles', slug: 'mobiles', image: 'assets/categories/mobiles.png', count: 19, subcategories: ['Smartphones', 'Chargers', 'Cases', 'Accessories'] },
+  { name: 'Electronics', slug: 'electronics', image: 'assets/categories/electronics.png', count: 32, subcategories: ['Audio', 'Cameras', 'Gaming', 'Computers'] },
 ];
 
 const brandLogos: Array<[string, string]> = [
@@ -131,7 +131,7 @@ const brandLogos: Array<[string, string]> = [
 export const BRANDS: Brand[] = brandLogos.map(([name, file]) => ({
   name,
   slug: file,
-  image: `/assets/brands/${file}.png`,
+  image: `assets/brands/${file}.png`,
 }));
 
 const byId = (id: number) => PRODUCTS[id - 1];
