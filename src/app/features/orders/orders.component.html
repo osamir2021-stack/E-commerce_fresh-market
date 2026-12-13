@@ -1,0 +1,188 @@
+<section class="bg-[#fafbfc] pb-14 pt-4">
+  <div class="container">
+    <app-breadcrumb [items]="[{ label: 'Home', link: '/' }, { label: 'My Orders' }]" />
+
+    <div class="mt-4 flex flex-wrap items-end justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-600 text-xl text-white shadow-md shadow-emerald-600/25">
+          <i class="fa-solid fa-box"></i>
+        </span>
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight text-gray-900">My Orders</h1>
+          <p class="text-xs text-gray-500">
+            Track and manage your {{ orderCount() }} orders
+          </p>
+        </div>
+      </div>
+      <a routerLink="/shop" class="flex items-center gap-2 text-xs font-semibold text-emerald-600 transition hover:text-emerald-700">
+        <i class="fa-solid fa-cart-shopping text-[10px]"></i>
+        Continue Shopping
+      </a>
+    </div>
+
+    @if (orders().length === 0) {
+      <div class="mt-8 flex flex-col items-center justify-center rounded-2xl border border-dashed border-gray-200 bg-white px-6 py-20 text-center">
+        <span class="flex h-20 w-20 items-center justify-center rounded-full bg-emerald-50 text-3xl text-emerald-600">
+          <i class="fa-solid fa-box-open"></i>
+        </span>
+        <h2 class="mt-5 text-xl font-bold text-gray-900">No orders yet</h2>
+        <p class="mt-1 max-w-sm text-sm text-gray-500">When you place your first order it will appear here.</p>
+        <a routerLink="/shop" class="mt-6 rounded-lg bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700">
+          Start Shopping
+        </a>
+      </div>
+    } @else {
+      <div class="mt-5 space-y-4">
+        @for (order of orders(); track order.id) {
+          <article
+            class="overflow-hidden rounded-xl border bg-white transition"
+            [class.border-emerald-300]="isExpanded(order.id)"
+            [class.border-gray-200]="!isExpanded(order.id)"
+          >
+            <!-- Card header -->
+            <div class="flex flex-col gap-4 p-4 sm:p-5">
+              <div class="flex gap-4">
+                <div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-gray-100 bg-[#f6f6f6]">
+                  <img
+                    [src]="order.items[0].product.image"
+                    [alt]="order.items[0].product.title"
+                    class="h-full w-full object-cover"
+                  />
+                  @if (itemCount(order) > 1) {
+                    <span class="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-bl-lg rounded-tr-lg bg-gray-900 px-1 text-[9px] font-bold text-white">
+                      {{ itemCount(order) }}
+                    </span>
+                  }
+                </div>
+
+                <div class="min-w-0 flex-1">
+                  <span [class]="'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-semibold ' + statusTone(order.status)">
+                    <span [class]="'h-1.5 w-1.5 rounded-full ' + statusDot(order.status)"></span>
+                    {{ order.status }}
+                  </span>
+
+                  <p class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-gray-500">
+                    <span class="font-semibold text-gray-700"># {{ order.id }}</span>
+                    <span class="text-gray-300">·</span>
+                    <span><i class="fa-regular fa-calendar mr-1 text-[10px]"></i>{{ order.date }}</span>
+                    <span class="text-gray-300">·</span>
+                    <span><i class="fa-solid fa-box mr-1 text-[10px]"></i>{{ itemCount(order) }} items</span>
+                    <span class="text-gray-300">·</span>
+                    <span><i class="fa-solid fa-location-dot mr-1 text-[10px]"></i>{{ order.city }}</span>
+                  </p>
+
+                  <p class="mt-1.5 text-lg font-extrabold text-gray-900">
+                    {{ order.total | number }}
+                    <span class="text-[10px] font-medium text-gray-400">EGP</span>
+                  </p>
+                </div>
+
+                <div class="flex flex-col items-end justify-between gap-3">
+                  <span class="hidden h-9 w-9 items-center justify-center rounded-lg bg-gray-100 text-gray-400 sm:flex">
+                    <i class="fa-solid fa-box text-xs"></i>
+                  </span>
+                  <button
+                    type="button"
+                    class="flex items-center gap-2 rounded-lg px-4 py-1.5 text-[11px] font-semibold transition"
+                    [class.bg-emerald-600]="isExpanded(order.id)"
+                    [class.text-white]="isExpanded(order.id)"
+                    [class.hover:bg-emerald-700]="isExpanded(order.id)"
+                    [class.bg-gray-100]="!isExpanded(order.id)"
+                    [class.text-gray-600]="!isExpanded(order.id)"
+                    [class.hover:bg-gray-200]="!isExpanded(order.id)"
+                    (click)="toggle(order.id)"
+                  >
+                    {{ isExpanded(order.id) ? 'Hide' : 'Details' }}
+                    <i class="fa-solid text-[9px]" [class.fa-chevron-up]="isExpanded(order.id)" [class.fa-chevron-down]="!isExpanded(order.id)"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Expanded -->
+            @if (isExpanded(order.id)) {
+              <div class="border-t border-emerald-100 bg-[#f7fdf9] px-4 py-4 sm:px-5">
+                <p class="mb-2.5 flex items-center gap-2 text-[11px] font-bold text-gray-700">
+                  <span class="flex h-5 w-5 items-center justify-center rounded-md bg-white text-emerald-600 ring-1 ring-emerald-100">
+                    <i class="fa-solid fa-box text-[9px]"></i>
+                  </span>
+                  Order Items
+                </p>
+
+                <div class="space-y-2">
+                  @for (item of order.items; track item.product.id) {
+                    <div class="flex items-center gap-3 rounded-lg border border-gray-100 bg-white px-3 py-2.5">
+                      <a
+                        [routerLink]="['/details']"
+                        [queryParams]="{ id: item.product.id }"
+                        class="h-10 w-10 shrink-0 overflow-hidden rounded-md bg-[#f6f6f6]"
+                      >
+                        <img [src]="item.product.image" [alt]="item.product.title" class="h-full w-full object-cover" />
+                      </a>
+                      <div class="min-w-0 flex-1">
+                        <a
+                          [routerLink]="['/details']"
+                          [queryParams]="{ id: item.product.id }"
+                          class="block truncate text-xs font-semibold text-gray-800 hover:text-emerald-600"
+                        >
+                          {{ item.product.title }}
+                        </a>
+                        <p class="text-[10px] text-gray-400">
+                          {{ item.quantity }} &times; {{ item.product.price | number }} EGP
+                        </p>
+                      </div>
+                      <p class="shrink-0 text-xs font-bold text-gray-900">
+                        {{ item.product.price * item.quantity | number }}
+                        <span class="text-[9px] font-normal text-gray-400">EGP</span>
+                      </p>
+                    </div>
+                  }
+                </div>
+
+                <div class="mt-4 grid gap-3 md:grid-cols-2">
+                  <div class="rounded-lg border border-gray-100 bg-white p-4">
+                    <p class="mb-2 flex items-center gap-2 text-[11px] font-bold text-gray-700">
+                      <span class="flex h-5 w-5 items-center justify-center rounded-md bg-emerald-50 text-emerald-600">
+                        <i class="fa-solid fa-location-dot text-[9px]"></i>
+                      </span>
+                      Delivery Address
+                    </p>
+                    <p class="text-xs font-semibold text-gray-800">{{ order.city }}</p>
+                    <p class="mt-1 text-[11px] text-gray-500">{{ order.address }}</p>
+                    <p class="mt-2 flex items-center gap-1.5 text-[11px] text-gray-500">
+                      <i class="fa-solid fa-phone text-[10px] text-gray-400"></i>
+                      {{ order.phone }}
+                    </p>
+                  </div>
+
+                  <div class="rounded-lg bg-[#fff8e1] p-4 ring-1 ring-amber-100">
+                    <p class="mb-2 flex items-center gap-2 text-[11px] font-bold text-gray-800">
+                      <span class="flex h-5 w-5 items-center justify-center rounded-md bg-amber-400 text-white">
+                        <i class="fa-solid fa-receipt text-[9px]"></i>
+                      </span>
+                      Order Summary
+                    </p>
+                    <dl class="space-y-1.5 text-[11px]">
+                      <div class="flex items-center justify-between">
+                        <dt class="text-gray-500">Subtotal</dt>
+                        <dd class="font-semibold text-gray-700">{{ subtotal(order) | number }} EGP</dd>
+                      </div>
+                      <div class="flex items-center justify-between">
+                        <dt class="text-gray-500">Shipping</dt>
+                        <dd class="font-semibold text-emerald-600">{{ order.shipping === 0 ? 'Free' : (order.shipping | number) + ' EGP' }}</dd>
+                      </div>
+                      <div class="flex items-center justify-between border-t border-amber-200/70 pt-2">
+                        <dt class="text-xs font-bold text-gray-800">Total</dt>
+                        <dd class="text-sm font-extrabold text-gray-900">{{ order.total | number }} <span class="text-[9px] font-normal text-gray-500">EGP</span></dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            }
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>

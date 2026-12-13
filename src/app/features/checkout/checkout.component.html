@@ -1,0 +1,460 @@
+<section class="bg-[#fafbfc] pb-12 pt-4">
+  <div class="container">
+    <app-breadcrumb
+      [items]="[
+        { label: 'Home', link: '/' },
+        { label: 'Cart', link: '/cart' },
+        { label: 'Checkout' },
+      ]"
+    />
+
+    <div class="mt-4 flex flex-wrap items-end justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span
+          class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-600 text-xl text-white shadow-md shadow-emerald-600/25"
+        >
+          <i class="fa-solid fa-clipboard-check"></i>
+        </span>
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight text-gray-900">Complete Your Order</h1>
+          <p class="text-xs text-gray-500">Review your items and complete your purchase</p>
+        </div>
+      </div>
+      <a
+        routerLink="/cart"
+        class="flex items-center gap-2 text-xs font-semibold text-emerald-600 hover:text-emerald-700"
+      >
+        <i class="fa-solid fa-arrow-left text-[10px]"></i>
+        Back to Cart
+      </a>
+    </div>
+
+    <div class="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_358px]">
+      <div class="space-y-5">
+        <!-- Shipping -->
+        <div class="overflow-hidden rounded-xl border border-gray-200 bg-white">
+          <div class="bg-emerald-600 px-5 py-4 text-white">
+            <h2 class="flex items-center gap-2 text-sm font-bold">
+              <i class="fa-solid fa-location-dot text-xs"></i> Shipping Address
+            </h2>
+            <p class="mt-0.5 text-[11px] text-emerald-100">Where should we deliver your order?</p>
+          </div>
+
+          <div class="p-5">
+            <h3 class="flex items-center gap-2 text-xs font-bold text-gray-800">
+              <i class="fa-solid fa-bookmark text-[10px] text-emerald-600"></i>
+              Saved Addresses
+            </h3>
+            <p class="mt-1 text-[11px] text-gray-400">
+              Select a saved address or enter a new one below
+            </p>
+
+            <div class="mt-3 space-y-2.5">
+              @for (address of auth.addresses(); track address.id) {
+                <button
+                  type="button"
+                  class="flex w-full items-start gap-3 rounded-lg border px-4 py-3 text-left transition"
+                  [class.border-emerald-500]="selectedAddress() === address.id && !useNewAddress()"
+                  [class.bg-emerald-50/40]="selectedAddress() === address.id && !useNewAddress()"
+                  [class.border-gray-200]="selectedAddress() !== address.id || useNewAddress()"
+                  (click)="selectSaved(address)"
+                >
+                  <span
+                    class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500"
+                  >
+                    <i class="fa-solid fa-location-dot text-xs"></i>
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-xs font-semibold text-gray-800">{{
+                      address.name
+                    }}</span>
+                    <span class="block text-[11px] text-gray-500">{{ address.street }}</span>
+                    <span class="mt-1 flex flex-wrap items-center gap-3 text-[10px] text-gray-400">
+                      <span><i class="fa-solid fa-phone mr-1"></i>{{ address.phone }}</span>
+                      <span><i class="fa-solid fa-city mr-1"></i>{{ address.city }}</span>
+                    </span>
+                  </span>
+                  @if (selectedAddress() === address.id && !useNewAddress()) {
+                    <i class="fa-solid fa-circle-check mt-1 text-emerald-600"></i>
+                  }
+                </button>
+              }
+
+              <button
+                type="button"
+                class="flex w-full items-center gap-3 rounded-lg border border-dashed px-4 py-3 text-left transition"
+                [class.border-emerald-500]="useNewAddress()"
+                [class.bg-emerald-50/50]="useNewAddress()"
+                [class.border-gray-300]="!useNewAddress()"
+                (click)="chooseNew()"
+              >
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-emerald-600 text-white"
+                >
+                  <i class="fa-solid fa-plus text-[11px]"></i>
+                </span>
+                <span>
+                  <span class="block text-xs font-semibold text-gray-800"
+                    >Use a different address</span
+                  >
+                  <span class="block text-[10px] text-gray-400"
+                    >Enter a new shipping address manually</span
+                  >
+                </span>
+              </button>
+            </div>
+
+            <div class="mt-4 flex items-start gap-2.5 rounded-lg bg-emerald-50/70 px-4 py-3">
+              <i class="fa-solid fa-circle-info mt-0.5 text-emerald-600"></i>
+              <div>
+                <p class="text-[11px] font-semibold text-emerald-800">Delivery Information</p>
+                <p class="text-[10px] text-emerald-600">
+                  Please ensure your address is accurate for smooth delivery
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4 space-y-4">
+              <label class="block">
+                <span class="mb-1.5 block text-xs font-medium text-gray-700"
+                  >City <span class="text-red-500">*</span></span
+                >
+                <div class="relative">
+                  <i
+                    class="fa-solid fa-city absolute left-3.5 top-1/2 -translate-y-1/2 text-[11px] text-gray-400"
+                  ></i>
+                  <input
+                    type="text"
+                    [value]="city()"
+                    (input)="city.set($any($event.target).value)"
+                    placeholder="e.g. Cairo, Alexandria, Giza"
+                    class="h-11 w-full rounded-lg border border-gray-200 bg-white pl-9 pr-4 text-xs outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100"
+                  />
+                </div>
+              </label>
+
+              <label class="block">
+                <span class="mb-1.5 block text-xs font-medium text-gray-700"
+                  >Street Address <span class="text-red-500">*</span></span
+                >
+                <div class="relative">
+                  <i
+                    class="fa-solid fa-location-dot absolute left-3.5 top-3.5 text-[11px] text-gray-400"
+                  ></i>
+                  <textarea
+                    rows="3"
+                    [value]="street()"
+                    (input)="street.set($any($event.target).value)"
+                    placeholder="Street name, building number, floor, apartment..."
+                    class="w-full resize-none rounded-lg border border-gray-200 bg-white py-3 pl-9 pr-4 text-xs outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100"
+                  ></textarea>
+                </div>
+              </label>
+
+              <label class="block">
+                <span class="mb-1.5 block text-xs font-medium text-gray-700"
+                  >Phone Number <span class="text-red-500">*</span></span
+                >
+                <div class="relative">
+                  <i
+                    class="fa-solid fa-phone absolute left-3.5 top-1/2 -translate-y-1/2 text-[11px] text-gray-400"
+                  ></i>
+                  <input
+                    type="tel"
+                    inputmode="numeric"
+                    autocomplete="tel"
+                    pattern="01[0125][0-9]{8}"
+                    [value]="phone()"
+                    (input)="phone.set($any($event.target).value)"
+                    placeholder="01xxxxxxxxx"
+                    class="h-11 w-full rounded-lg border border-gray-200 bg-white pl-9 pr-28 text-xs outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100"
+                  />
+                  <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[9px] text-gray-400"
+                    >Egyptian numbers only</span
+                  >
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment -->
+        <div class="overflow-hidden rounded-xl border border-gray-200 bg-white">
+          <div class="bg-emerald-600 px-5 py-4 text-white">
+            <h2 class="flex items-center gap-2 text-sm font-bold">
+              <i class="fa-solid fa-credit-card text-xs"></i> Payment Method
+            </h2>
+            <p class="mt-0.5 text-[11px] text-emerald-100">Choose how you'd like to pay</p>
+          </div>
+
+          <div class="space-y-3 p-5">
+            <button
+              type="button"
+              class="flex w-full items-center gap-3 rounded-lg border px-4 py-3.5 text-left transition"
+              [class.border-emerald-500]="paymentMethod() === 'cod'"
+              [class.bg-emerald-50/50]="paymentMethod() === 'cod'"
+              [class.border-gray-200]="paymentMethod() !== 'cod'"
+              [attr.aria-pressed]="paymentMethod() === 'cod'"
+              (click)="selectPayment('cod')"
+            >
+              <span
+                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-emerald-600 text-white"
+              >
+                <i class="fa-solid fa-money-bill-wave text-sm"></i>
+              </span>
+              <span class="flex-1">
+                <span class="block text-xs font-semibold text-gray-800">Cash on Delivery</span>
+                <span class="block text-[10px] text-gray-400"
+                  >Pay when your order arrives at your doorstep</span
+                >
+              </span>
+              @if (paymentMethod() === 'cod') {
+                <i class="fa-solid fa-circle-check text-base text-emerald-600"></i>
+              }
+            </button>
+
+            <button
+              type="button"
+              class="flex w-full items-center gap-3 rounded-lg border px-4 py-3.5 text-left transition"
+              [class.border-emerald-500]="paymentMethod() === 'visa'"
+              [class.bg-emerald-50/50]="paymentMethod() === 'visa'"
+              [class.border-gray-200]="paymentMethod() !== 'visa'"
+              [attr.aria-pressed]="paymentMethod() === 'visa'"
+              (click)="selectPayment('visa')"
+            >
+              <span
+                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-blue-600 text-white"
+              >
+                <i class="fa-solid fa-credit-card text-sm"></i>
+              </span>
+              <span class="flex-1">
+                <span class="block text-xs font-semibold text-gray-800">Pay with Visa</span>
+                <span class="block text-[10px] text-gray-400"
+                  >Pay securely with your Visa debit or credit card</span
+                >
+                <span class="mt-1 block text-xl text-blue-700">
+                  <i class="fa-brands fa-cc-visa"></i>
+                </span>
+              </span>
+              @if (paymentMethod() === 'visa') {
+                <i class="fa-solid fa-circle-check text-base text-emerald-600"></i>
+              }
+            </button>
+
+            <button
+              type="button"
+              class="flex w-full items-center gap-3 rounded-lg border px-4 py-3.5 text-left transition"
+              [class.border-emerald-500]="paymentMethod() === 'mastercard'"
+              [class.bg-emerald-50/50]="paymentMethod() === 'mastercard'"
+              [class.border-gray-200]="paymentMethod() !== 'mastercard'"
+              [attr.aria-pressed]="paymentMethod() === 'mastercard'"
+              (click)="selectPayment('mastercard')"
+            >
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-orange-600 text-white">
+                <i class="fa-solid fa-credit-card text-sm"></i>
+              </span>
+              <span class="flex-1">
+                <span class="block text-xs font-semibold text-gray-800">Pay with Mastercard</span>
+                <span class="block text-[10px] text-gray-400">Pay securely with Mastercard</span>
+                <span class="mt-1 block text-xl text-orange-600">
+                  <i class="fa-brands fa-cc-mastercard"></i>
+                </span>
+              </span>
+              @if (paymentMethod() === 'mastercard') {
+                <i class="fa-solid fa-circle-check text-base text-emerald-600"></i>
+              }
+            </button>
+
+            <button
+              type="button"
+              class="flex w-full items-center gap-3 rounded-lg border px-4 py-3.5 text-left transition"
+              [class.border-emerald-500]="paymentMethod() === 'amex'"
+              [class.bg-emerald-50/50]="paymentMethod() === 'amex'"
+              [class.border-gray-200]="paymentMethod() !== 'amex'"
+              [attr.aria-pressed]="paymentMethod() === 'amex'"
+              (click)="selectPayment('amex')"
+            >
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-sky-700 text-white">
+                <i class="fa-solid fa-credit-card text-sm"></i>
+              </span>
+              <span class="flex-1">
+                <span class="block text-xs font-semibold text-gray-800">Pay with American Express</span>
+                <span class="block text-[10px] text-gray-400">Pay securely with Amex</span>
+                <span class="mt-1 block text-xl text-sky-700">
+                  <i class="fa-brands fa-cc-amex"></i>
+                </span>
+              </span>
+              @if (paymentMethod() === 'amex') {
+                <i class="fa-solid fa-circle-check text-base text-emerald-600"></i>
+              }
+            </button>
+
+            @if (paymentMethod() !== 'cod') {
+              <div class="grid gap-3 rounded-lg border border-gray-200 bg-gray-50 p-4 sm:grid-cols-2">
+                <label class="block sm:col-span-2">
+                  <span class="mb-1.5 block text-xs font-medium text-gray-700">Name on card</span>
+                  <input
+                    type="text"
+                    autocomplete="cc-name"
+                    [value]="cardName()"
+                    (input)="cardName.set($any($event.target).value)"
+                    placeholder="Full name"
+                    class="h-11 w-full rounded-lg border border-gray-200 bg-white px-3 text-xs outline-none focus:border-emerald-400"
+                  />
+                </label>
+                <label class="block sm:col-span-2">
+                  <span class="mb-1.5 block text-xs font-medium text-gray-700">Card number</span>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="cc-number"
+                    maxlength="19"
+                    [value]="cardNumber()"
+                    (input)="cardNumber.set($any($event.target).value)"
+                    placeholder="4111 1111 1111 1111"
+                    class="h-11 w-full rounded-lg border border-gray-200 bg-white px-3 text-xs outline-none focus:border-emerald-400"
+                  />
+                </label>
+                <label class="block">
+                  <span class="mb-1.5 block text-xs font-medium text-gray-700">Expiry date</span>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="cc-exp"
+                    maxlength="5"
+                    [value]="cardExpiry()"
+                    (input)="cardExpiry.set($any($event.target).value)"
+                    placeholder="MM/YY"
+                    class="h-11 w-full rounded-lg border border-gray-200 bg-white px-3 text-xs outline-none focus:border-emerald-400"
+                  />
+                </label>
+                <label class="block">
+                  <span class="mb-1.5 block text-xs font-medium text-gray-700">CVC</span>
+                  <input
+                    type="password"
+                    inputmode="numeric"
+                    autocomplete="cc-csc"
+                    maxlength="4"
+                    [value]="cardCvc()"
+                    (input)="cardCvc.set($any($event.target).value)"
+                    placeholder="CVC"
+                    class="h-11 w-full rounded-lg border border-gray-200 bg-white px-3 text-xs outline-none focus:border-emerald-400"
+                  />
+                </label>
+              </div>
+            }
+
+            <div class="flex items-start gap-2.5 rounded-lg bg-gray-50 px-4 py-3">
+              <i class="fa-solid fa-shield-halved mt-0.5 text-emerald-600"></i>
+              <div>
+                <p class="text-[11px] font-semibold text-gray-700">
+                  {{ paymentMethod() === 'cod'
+                    ? 'Cash on delivery'
+                    : 'Secure card payment' }}
+                </p>
+                <p class="text-[10px] text-gray-400">
+                  {{ paymentMethod() === 'cod'
+                    ? 'Pay with cash when your order arrives.'
+                    : 'Your selected card will be used only to complete this purchase.' }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <aside class="h-fit lg:sticky lg:top-32">
+        <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+          <div class="bg-emerald-600 px-5 py-4 text-white">
+            <h2 class="flex items-center gap-2 text-sm font-bold">
+              <i class="fa-solid fa-bag-shopping text-xs"></i> Order Summary
+            </h2>
+            <p class="mt-0.5 text-[11px] text-emerald-100">{{ cart.itemCount() }} items</p>
+          </div>
+          <div class="p-5">
+            <div class="space-y-3">
+              @for (line of summaryLines(); track line.product.id) {
+                <div class="flex items-center gap-3">
+                  <span class="h-12 w-12 shrink-0 overflow-hidden rounded-md bg-gray-50">
+                    <img
+                      [src]="line.product.image"
+                      [alt]="line.product.title"
+                      class="h-full w-full object-cover"
+                    />
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block truncate text-[11px] font-semibold text-gray-700">{{
+                      line.product.title
+                    }}</span>
+                    <span class="block text-[10px] text-gray-400"
+                      >{{ line.quantity }} × {{ line.product.price | number }} EGP</span
+                    >
+                  </span>
+                  <span class="text-xs font-semibold text-gray-800">{{
+                    line.product.price * line.quantity | number
+                  }}</span>
+                </div>
+              }
+              @if (cart.lines().length > 3) {
+                <p class="text-[10px] text-gray-400">+ {{ cart.lines().length - 3 }} more items</p>
+              }
+            </div>
+
+            <dl class="mt-4 space-y-2.5 border-t border-gray-100 pt-4 text-xs">
+              <div class="flex items-center justify-between">
+                <dt class="flex items-center gap-1.5 text-gray-500">
+                  <i class="fa-solid fa-cart-shopping text-[10px]"></i> Subtotal
+                </dt>
+                <dd class="font-semibold text-gray-800">{{ cart.subtotal() | number }} EGP</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="flex items-center gap-1.5 text-gray-500">
+                  <i class="fa-solid fa-truck-fast text-[10px]"></i> Shipping
+                </dt>
+                <dd class="font-semibold text-emerald-600">
+                  {{ cart.shipping() === 0 ? 'FREE' : (cart.shipping() | number) + ' EGP' }}
+                </dd>
+              </div>
+            </dl>
+
+            <div class="mt-4 flex items-center justify-between border-t border-gray-100 pt-4">
+              <span class="text-sm font-bold text-gray-900">Total</span>
+              <span class="text-xl font-extrabold text-gray-900"
+                >{{ cart.total() | number }}
+                <span class="text-[10px] font-medium text-gray-400">EGP</span></span
+              >
+            </div>
+
+            <button
+              type="button"
+              class="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-wait disabled:opacity-70"
+              [disabled]="placing()"
+              (click)="placeOrder()"
+            >
+              @if (placing()) {
+                <i class="fa-solid fa-circle-notch animate-spin text-xs"></i>
+                Placing order...
+              } @else {
+                <i class="fa-solid fa-bag-shopping text-xs"></i>
+                Place Order
+              }
+            </button>
+
+            <div class="mt-3 flex items-center justify-center gap-3 text-[9px] text-gray-400">
+              <span class="flex items-center gap-1"
+                ><i class="fa-solid fa-shield-halved text-emerald-500"></i> Secure</span
+              >
+              <span class="flex items-center gap-1"
+                ><i class="fa-solid fa-truck-fast text-blue-400"></i> Fast Delivery</span
+              >
+              <span class="flex items-center gap-1"
+                ><i class="fa-solid fa-rotate-left text-orange-400"></i> Easy Returns</span
+              >
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

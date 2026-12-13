@@ -1,0 +1,68 @@
+<section class="relative overflow-hidden bg-[#0b3d2e]">
+  <img
+    src="/assets/home-slider-1.d79601a8.png"
+    alt="Fresh produce aisle"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0" [class]="'bg-linear-to-r ' + slide().tint"></div>
+
+  <div class="container relative flex min-h-82.5 items-center py-12 sm:min-h-90 lg:min-h-100">
+    <div class="max-w-xl text-white">
+      <p class="mb-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-medium backdrop-blur-sm">
+        <i class="fa-solid fa-leaf text-[10px] text-lime-300"></i>
+        Farm fresh · Delivered daily
+      </p>
+      <h1 class="text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl lg:text-[44px]">
+        {{ slide().title }}
+      </h1>
+      <p class="mt-3 text-sm text-white/85 sm:text-base">{{ slide().subtitle }}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a
+          routerLink="/shop"
+          class="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-2.5 text-sm font-semibold text-emerald-700 shadow-lg shadow-emerald-950/20 transition hover:bg-emerald-50"
+        >
+          {{ slide().primary }}
+          <i class="fa-solid fa-arrow-right text-[11px]"></i>
+        </a>
+        <a
+          routerLink="/shop"
+          class="inline-flex items-center gap-2 rounded-lg border border-white/60 px-6 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/10"
+        >
+          {{ slide().secondary }}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="absolute left-4 top-1/2 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-gray-700 shadow-md transition hover:bg-white sm:flex"
+    (click)="previous()"
+    aria-label="Previous slide"
+  >
+    <i class="fa-solid fa-chevron-left text-xs"></i>
+  </button>
+  <button
+    type="button"
+    class="absolute right-4 top-1/2 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-gray-700 shadow-md transition hover:bg-white sm:flex"
+    (click)="next()"
+    aria-label="Next slide"
+  >
+    <i class="fa-solid fa-chevron-right text-xs"></i>
+  </button>
+
+  <div class="absolute bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2">
+    @for (item of slides; track $index) {
+      <button
+        type="button"
+        class="h-1.5 rounded-full transition-all duration-300"
+        [class.w-6]="active() === $index"
+        [class.bg-white]="active() === $index"
+        [class.w-1.5]="active() !== $index"
+        [class.bg-white/50]="active() !== $index"
+        (click)="goTo($index)"
+        [attr.aria-label]="'Go to slide ' + ($index + 1)"
+      ></button>
+    }
+  </div>
+</section>

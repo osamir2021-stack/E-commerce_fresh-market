@@ -1,0 +1,354 @@
+<!-- Announcement bar -->
+<div class="hidden bg-emerald-600 text-white sm:block">
+  <div class="container flex h-9 items-center justify-between gap-4 text-[11px]">
+    <div class="flex items-center gap-6">
+      <span class="flex items-center gap-1.5">
+        <i class="fa-solid fa-truck-fast text-[10px]"></i>
+        Free Shipping on Orders 500 EGP
+      </span>
+      <span class="flex items-center gap-1.5">
+        <i class="fa-solid fa-circle-info text-[10px]"></i>
+        Demo catalog · stock is not live
+      </span>
+    </div>
+    <div class="flex items-center gap-5">
+      <span class="hidden items-center gap-1.5 md:flex">
+        <i class="fa-solid fa-headset text-[10px]"></i>
+        Customer support is not configured in this demo
+      </span>
+      <span class="hidden h-4 w-px bg-white/25 md:block"></span>
+      @if (auth.user(); as user) {
+        <a
+          routerLink="/account/settings"
+          class="flex items-center gap-1.5 transition hover:text-emerald-100"
+        >
+          <i class="fa-regular fa-user text-[10px]"></i>
+          {{ user.name }}
+        </a>
+        <button
+          type="button"
+          class="flex items-center gap-1.5 transition hover:text-emerald-100"
+          (click)="signOut()"
+        >
+          <i class="fa-solid fa-arrow-right-from-bracket text-[10px]"></i>
+          Sign Out
+        </button>
+      } @else {
+        <a
+          routerLink="/login"
+          routerLinkActive="text-emerald-100"
+          class="flex items-center gap-1.5 transition hover:text-emerald-100"
+        >
+          <i class="fa-regular fa-user text-[10px]"></i>
+          Sign In
+        </a>
+        <a
+          routerLink="/register"
+          routerLinkActive="text-emerald-100"
+          class="flex items-center gap-1.5 transition hover:text-emerald-100"
+        >
+          <i class="fa-solid fa-user-plus text-[10px]"></i>
+          Sign Up
+        </a>
+      }
+    </div>
+  </div>
+</div>
+
+<!-- Main navigation -->
+<header class="sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur">
+  <div class="container flex h-16 items-center justify-between gap-4 lg:h-18">
+    <a routerLink="/" class="shrink-0" aria-label="FreshCart home">
+      <img src="/assets/fresh-logo.svg" alt="FreshCart" class="h-7 w-auto lg:h-8" />
+    </a>
+
+    <form class="hidden min-w-0 flex-1 lg:block lg:max-w-140" (submit)="submitSearch($event)">
+      <div class="relative">
+        <input
+          type="search"
+          [value]="query()"
+          (input)="onSearch($any($event.target).value)"
+          placeholder="Search for products, brands and more..."
+          class="h-10 w-full rounded-full border border-gray-200 bg-gray-50/80 pl-5 pr-12 text-sm text-gray-700 outline-none transition focus:border-emerald-400 focus:bg-white focus:ring-2 focus:ring-emerald-100"
+        />
+        <button
+          type="submit"
+          class="absolute right-1 top-1 flex h-8 w-8 items-center justify-center rounded-full bg-emerald-600 text-white transition hover:bg-emerald-700"
+          aria-label="Search"
+        >
+          <i class="fa-solid fa-magnifying-glass text-xs"></i>
+        </button>
+      </div>
+    </form>
+
+    <nav class="hidden items-center gap-6 text-[13px] font-medium text-gray-700 md:flex">
+      <a
+        routerLink="/"
+        routerLinkActive="text-emerald-600"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="transition hover:text-emerald-600"
+        >Home</a
+      >
+      <a
+        routerLink="/shop"
+        routerLinkActive="text-emerald-600"
+        class="transition hover:text-emerald-600"
+        >Shop</a
+      >
+
+      <div class="group relative">
+        <button
+          type="button"
+          class="flex items-center gap-1 py-4 transition hover:text-emerald-600"
+        >
+          Categories
+          <i
+            class="fa-solid fa-chevron-down text-[8px] transition-transform duration-200 group-hover:rotate-180"
+          ></i>
+        </button>
+        <div
+          class="invisible absolute left-0 top-full z-50 w-56 translate-y-1 rounded-xl border border-gray-100 bg-white p-2 opacity-0 shadow-xl transition-all duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100"
+        >
+          @for (category of productsService.categories; track category.slug) {
+            <a
+              [routerLink]="['/shop']"
+              [queryParams]="{ category: category.slug }"
+              class="flex items-center justify-between rounded-lg px-3 py-2 text-[13px] text-gray-600 transition hover:bg-emerald-50 hover:text-emerald-700"
+            >
+              {{ category.name }}
+              <i class="fa-solid fa-chevron-right text-[8px] text-gray-300"></i>
+            </a>
+          }
+        </div>
+      </div>
+
+      <a
+        routerLink="/brands"
+        routerLinkActive="text-emerald-600"
+        class="transition hover:text-emerald-600"
+        >Brands</a
+      >
+    </nav>
+
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <a
+        routerLink="/search"
+        class="flex h-9 w-9 items-center justify-center rounded-full text-gray-600 transition hover:bg-gray-100 hover:text-emerald-600 lg:hidden"
+        aria-label="Search"
+      >
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </a>
+
+      <div class="hidden items-center gap-2 xl:flex">
+        <span
+          class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"
+        >
+          <i class="fa-solid fa-headset"></i>
+        </span>
+        <span class="leading-tight">
+          <span class="block text-[10px] uppercase tracking-wide text-gray-400">Support</span>
+          <span class="block text-xs font-semibold text-gray-700">24/7 Help</span>
+        </span>
+      </div>
+
+      <a
+        routerLink="/wishlist"
+        routerLinkActive="text-emerald-600"
+        class="relative flex h-9 w-9 items-center justify-center rounded-full text-gray-600 transition hover:bg-gray-100 hover:text-emerald-600"
+        aria-label="Wishlist"
+      >
+        <i class="fa-regular fa-heart text-lg"></i>
+        @if (wishlist.count() > 0) {
+          <span
+            class="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white"
+          >
+            {{ wishlist.count() }}
+          </span>
+        }
+      </a>
+
+      <a
+        routerLink="/cart"
+        routerLinkActive="text-emerald-600"
+        class="relative flex h-9 w-9 items-center justify-center rounded-full text-gray-600 transition hover:bg-gray-100 hover:text-emerald-600"
+        aria-label="Shopping cart"
+      >
+        <i class="fa-solid fa-cart-shopping text-lg"></i>
+        @if (cart.uniqueCount() > 0) {
+          <span
+            class="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-600 px-1 text-[9px] font-bold text-white"
+          >
+            {{ cart.uniqueCount() }}
+          </span>
+        }
+      </a>
+
+      @if (auth.user()) {
+        <a
+          routerLink="/account/settings"
+          class="hidden h-9 w-9 items-center justify-center rounded-full text-gray-600 transition hover:bg-gray-100 hover:text-emerald-600 xl:flex"
+          aria-label="My account"
+        >
+          <i class="fa-solid fa-circle-user text-xl"></i>
+        </a>
+      } @else {
+        <a
+          routerLink="/login"
+          routerLinkActive="text-emerald-600"
+          class="ml-1 hidden items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700 sm:flex"
+        >
+          <i class="fa-regular fa-user text-[11px]"></i>
+          Sign In
+        </a>
+      }
+
+      <button
+        type="button"
+        class="ml-1 flex h-9 w-9 items-center justify-center rounded-full bg-emerald-600 text-white transition hover:bg-emerald-700 md:hidden"
+        (click)="toggleMenu()"
+        aria-label="Open menu"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+@if (menuOpen()) {
+  <div
+    class="fixed inset-0 z-60 bg-gray-900/40 backdrop-blur-[2px] md:hidden"
+    (click)="menuOpen.set(false)"
+  ></div>
+  <aside
+    class="fixed inset-y-0 right-0 z-70 flex w-[86%] max-w-sm flex-col bg-white shadow-2xl md:hidden"
+  >
+    <div class="flex items-center justify-between border-b border-gray-100 px-5 py-4">
+      <img src="/assets/fresh-logo.svg" alt="FreshCart" class="h-7" />
+      <button
+        type="button"
+        class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-500"
+        (click)="menuOpen.set(false)"
+        aria-label="Close menu"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-5 py-5">
+      <form class="relative mb-6" (submit)="submitSearch($event)">
+        <input
+          type="search"
+          [value]="query()"
+          (input)="onSearch($any($event.target).value)"
+          placeholder="Search products..."
+          class="h-10 w-full rounded-lg border border-gray-200 bg-gray-50 pl-4 pr-10 text-sm outline-none focus:border-emerald-400"
+        />
+        <button type="submit" class="absolute right-3 top-2.5 text-emerald-600" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass text-sm"></i>
+        </button>
+      </form>
+
+      <nav class="space-y-1 border-b border-gray-100 pb-4 text-sm font-medium text-gray-700">
+        <a
+          routerLink="/"
+          [routerLinkActiveOptions]="{ exact: true }"
+          routerLinkActive="text-emerald-600"
+          (click)="menuOpen.set(false)"
+          class="block rounded-lg px-3 py-2.5 hover:bg-emerald-50"
+          >Home</a
+        >
+        <a
+          routerLink="/shop"
+          routerLinkActive="text-emerald-600"
+          (click)="menuOpen.set(false)"
+          class="block rounded-lg px-3 py-2.5 hover:bg-emerald-50"
+          >Shop</a
+        >
+        <a
+          routerLink="/categories"
+          routerLinkActive="text-emerald-600"
+          (click)="menuOpen.set(false)"
+          class="block rounded-lg px-3 py-2.5 hover:bg-emerald-50"
+          >Categories</a
+        >
+        <a
+          routerLink="/brands"
+          routerLinkActive="text-emerald-600"
+          (click)="menuOpen.set(false)"
+          class="block rounded-lg px-3 py-2.5 hover:bg-emerald-50"
+          >Brands</a
+        >
+      </nav>
+
+      <div class="mt-4 grid grid-cols-2 gap-2">
+        <a
+          routerLink="/wishlist"
+          (click)="menuOpen.set(false)"
+          class="flex items-center gap-2 rounded-xl border border-gray-100 p-3 text-sm font-medium text-gray-700"
+        >
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-red-50 text-red-500"
+            ><i class="fa-regular fa-heart"></i
+          ></span>
+          Wishlist
+        </a>
+        <a
+          routerLink="/cart"
+          (click)="menuOpen.set(false)"
+          class="flex items-center gap-2 rounded-xl border border-gray-100 p-3 text-sm font-medium text-gray-700"
+        >
+          <span
+            class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"
+            ><i class="fa-solid fa-cart-shopping"></i
+          ></span>
+          Cart
+        </a>
+      </div>
+
+      <div class="mt-5 space-y-2 border-t border-gray-100 pt-5">
+        @if (auth.user(); as user) {
+          <a
+            routerLink="/account/settings"
+            (click)="menuOpen.set(false)"
+            class="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-gray-50"
+          >
+            <span
+              class="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"
+              ><i class="fa-solid fa-circle-user"></i
+            ></span>
+            <span>
+              <span class="block text-sm font-semibold text-gray-800">{{ user.name }}</span>
+              <span class="block text-[11px] text-gray-500">My account</span>
+            </span>
+          </a>
+          <button
+            type="button"
+            (click)="signOut()"
+            class="flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left text-sm font-medium text-gray-700 hover:bg-gray-50"
+          >
+            <span
+              class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-500"
+              ><i class="fa-solid fa-arrow-right-from-bracket"></i
+            ></span>
+            Sign Out
+          </button>
+        } @else {
+          <a
+            routerLink="/login"
+            (click)="menuOpen.set(false)"
+            class="flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white"
+          >
+            <i class="fa-regular fa-user"></i> Sign In
+          </a>
+          <a
+            routerLink="/register"
+            (click)="menuOpen.set(false)"
+            class="flex items-center justify-center gap-2 rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-700"
+          >
+            <i class="fa-solid fa-user-plus"></i> Create Account
+          </a>
+        }
+      </div>
+    </div>
+  </aside>
+}

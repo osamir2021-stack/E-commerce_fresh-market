@@ -1,0 +1,27 @@
+.registration-page {
+  min-height: calc(100vh - 8rem);
+}
+
+.registration-page :focus-visible {
+  outline: 2px solid #009b70;
+  outline-offset: 2px;
+}
+
+.terms-control {
+  border: 1px solid #d1d5db;
+}
+
+.terms-control.is-invalid {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgb(220 38 38 / 12%);
+}
+
+.terms-control.is-valid {
+  border-color: #009b70;
+}
+
+@media (max-width: 639px) {
+  .registration-page {
+    min-height: auto;
+  }
+}

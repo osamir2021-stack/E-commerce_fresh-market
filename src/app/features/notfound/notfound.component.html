@@ -1,0 +1,55 @@
+<section class="bg-[#fafbfc] py-16 lg:py-24">
+  <div class="container">
+    <div class="mx-auto max-w-xl text-center">
+      <div class="relative inline-flex items-center justify-center">
+        <div class="absolute -left-16 -top-4 h-16 w-16 rounded-full bg-emerald-100/70"></div>
+        <div class="absolute -right-14 bottom-0 h-12 w-12 rounded-full bg-emerald-100/60"></div>
+        <span class="absolute -left-24 top-10 text-2xl text-emerald-300"><i class="fa-solid fa-leaf"></i></span>
+        <span class="absolute -right-24 top-2 text-xl text-emerald-200"><i class="fa-solid fa-cart-shopping"></i></span>
+        <p class="relative text-[88px] font-extrabold leading-none tracking-tight text-emerald-600 sm:text-[120px]">404</p>
+      </div>
+
+      <h1 class="mt-4 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Page not found</h1>
+      <p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-gray-500">
+        The page you are looking for may have been moved, renamed, or is temporarily unavailable.
+        Let's get you back on track.
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a
+          routerLink="/"
+          class="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+        >
+          <i class="fa-solid fa-house text-xs"></i>
+          Back to Home
+        </a>
+        <a
+          routerLink="/shop"
+          class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-6 py-2.5 text-sm font-semibold text-gray-700 transition hover:border-emerald-300 hover:text-emerald-600"
+        >
+          <i class="fa-solid fa-box-open text-xs"></i>
+          Browse Products
+        </a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-3 text-left sm:grid-cols-3">
+        @for (link of [
+          { icon: 'fa-bag-shopping', label: 'Shop', path: '/shop' },
+          { icon: 'fa-heart', label: 'Wishlist', path: '/wishlist' },
+          { icon: 'fa-headset', label: 'Support', path: '/shop' }
+        ]; track link.label) {
+          <a
+            [routerLink]="link.path"
+            class="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 transition hover:border-emerald-300 hover:shadow-sm"
+          >
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+              <i [class]="'fa-solid text-xs ' + link.icon"></i>
+            </span>
+            <span class="text-xs font-semibold text-gray-700">{{ link.label }}</span>
+            <i class="fa-solid fa-chevron-right ml-auto text-[8px] text-gray-300"></i>
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -44,6 +44,33 @@ To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use th
 ng test
 ```
 
+Application TypeScript and Angular templates are compiled in strict mode. Shop and search results use signal-driven pagination (12 products per page), with the page reset when search filters change.
+
+The verified checks for this workspace are:
+
+```bash
+npm run build
+npx ng test --watch=false
+```
+
+There is currently no lint script configured in `package.json`.
+
+## Google and Facebook sign-in
+
+Set `googleClientId` and `facebookAppId` in `src/environments/environment.development.ts` for local development and in `src/environments/environment.ts` for production builds. These are public client identifiers, not client secrets. Configure the corresponding authorized JavaScript origins in Google Cloud and Facebook, including `http://localhost:4200` for local development. Leave a provider ID empty to keep that provider unconfigured.
+
+The provider SDKs are loaded only when the corresponding ID is configured. The browser uses the provider profile to create a local FreshCart demo session; this is not backend verification. A production backend must verify provider tokens before creating an authenticated session.
+
+## Registration API integration
+
+Set `registrationApiUrl` in `src/environments/environment.development.ts` and `src/environments/environment.ts` to the ASP.NET Core registration endpoint (for example, `/api/auth/register`). The registration service sends a `POST` request with `name`, `email`, `password`, and `phoneNumber`; password confirmation and terms acceptance are client-side only and are not sent. The endpoint can return ASP.NET Core `ValidationProblemDetails` errors, and a `409 Conflict` is treated as a duplicate email. The URL is intentionally empty by default, so registration displays a configuration error rather than simulating account creation.
+
+## Demo data and backend requirements
+
+The catalog, inventory flags, cart, wishlist, addresses, and orders are currently seeded in browser application code. The configured `baseurl` is not wired to those APIs. Checkout creates only a local demo order; it does not reserve stock, validate prices, create an order on a server, or process a payment. Cash on delivery is the only selectable demo option; online card payment is intentionally unavailable.
+
+Email/password sign-in still uses a local demo profile and does not verify credentials. Registration uses the configured endpoint described above, and is unavailable when no endpoint is configured. Password recovery, email verification, and password changes are unavailable until an authentication backend is connected. Do not use local demo state as authorization or as a source of trusted order totals. A production deployment needs server-side identity/token verification, authoritative inventory/pricing/order validation, and an integrated payment provider.
+
 ## Running end-to-end tests
 
 For end-to-end (e2e) testing, run:
