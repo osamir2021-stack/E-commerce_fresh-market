@@ -1,5 +1,10 @@
 # ECommerce
 
+> **Live preview:** https://osamir2021-stack.github.io/E-commerce_fresh-market/
+
+FreshCart is an Angular 22 storefront with Tailwind CSS, prerendered SSR pages, cart,
+wishlist, checkout, and account screens backed by demo data.
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.5.
 
 ## Development server
@@ -35,6 +40,22 @@ ng build
 ```
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+
+## Deploying the preview
+
+The preview at the top of this file is served by GitHub Pages from the `gh-pages`
+branch. All routes are prerendered at build time, so no Node server is required.
+
+```bash
+npx ng build --configuration production --base-href /E-commerce_fresh-market/
+```
+
+Then publish the browser build:
+
+1. Copy the contents of `dist/E-commerce/browser/` to the root of the `gh-pages` branch.
+2. Copy `index.csr.html` to `404.html` so unknown URLs still boot the app.
+3. Add an empty `.nojekyll` file at the root.
+4. Commit and push the `gh-pages` branch.
 
 ## Running unit tests
 
