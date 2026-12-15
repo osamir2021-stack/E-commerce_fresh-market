@@ -13,7 +13,7 @@
         </div>
       </div>
       @if (count() > 0) {
-        <button type="button" class="flex items-center gap-1.5 text-xs text-gray-400 transition hover:text-red-500" (click)="clear()">
+        <button type="button" class="flex items-center gap-1.5 text-sm font-semibold text-gray-600 transition hover:text-red-500" (click)="clear()">
           <i class="fa-solid fa-trash-can text-[10px]"></i>
           Clear wishlist
         </button>
@@ -89,7 +89,7 @@
               <div class="flex items-center justify-end gap-2">
                 <button
                   type="button"
-                  class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-[11px] font-semibold text-white transition hover:bg-emerald-700 md:flex-none"
+                  class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 md:flex-none"
                   (click)="addToCart(product)"
                 >
                   <i class="fa-solid fa-cart-shopping text-[10px]"></i>

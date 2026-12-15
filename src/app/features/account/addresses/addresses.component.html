@@ -6,7 +6,7 @@
     </div>
     <button
       type="button"
-      class="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+      class="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
       (click)="openAdd()"
     >
       <i class="fa-solid fa-plus text-[10px]"></i>
@@ -21,7 +21,7 @@
       </span>
       <h2 class="mt-4 text-base font-bold text-gray-900">No saved addresses</h2>
       <p class="mt-1 max-w-sm text-xs text-gray-500">Add an address to speed up checkout next time.</p>
-      <button type="button" class="mt-5 rounded-lg bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white" (click)="openAdd()">
+      <button type="button" class="mt-5 rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white" (click)="openAdd()">
         Add your first address
       </button>
     </div>
@@ -135,14 +135,14 @@
           <div class="flex gap-2.5 pt-1">
             <button
               type="button"
-              class="flex-1 rounded-lg border border-gray-200 px-4 py-2.5 text-xs font-semibold text-gray-600 transition hover:bg-gray-50"
+              class="flex-1 rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-600 transition hover:bg-gray-50"
               (click)="close()"
             >
               Cancel
             </button>
             <button
               type="submit"
-              class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-emerald-700"
+              class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
             >
               <i class="fa-solid fa-floppy-disk text-[10px]"></i>
               {{ isEditing() ? 'Update Address' : 'Save Address' }}

@@ -8,7 +8,7 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
       <nav class="mt-6 flex items-center justify-center gap-4" aria-label="Product pages">
         <button
           type="button"
-          class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-700 transition hover:border-emerald-300 disabled:cursor-not-allowed disabled:opacity-40"
+          class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-semibold text-gray-700 transition hover:border-emerald-300 disabled:cursor-not-allowed disabled:opacity-40"
           [disabled]="page() <= 1"
           (click)="pageChange.emit(page() - 1)"
           aria-label="Previous page"
@@ -20,7 +20,7 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
         </span>
         <button
           type="button"
-          class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-700 transition hover:border-emerald-300 disabled:cursor-not-allowed disabled:opacity-40"
+          class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-semibold text-gray-700 transition hover:border-emerald-300 disabled:cursor-not-allowed disabled:opacity-40"
           [disabled]="page() >= totalPages()"
           (click)="pageChange.emit(page() + 1)"
           aria-label="Next page"

@@ -139,7 +139,7 @@
         <div class="mt-4 flex flex-col gap-2.5 sm:flex-row">
           <button
             type="button"
-            class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-gray-300"
+            class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-700"
             [disabled]="!product().inStock"
             (click)="addToCart()"
           >
@@ -148,7 +148,7 @@
           </button>
           <button
             type="button"
-            class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-secondary px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1d2939] disabled:cursor-not-allowed disabled:bg-gray-300"
+            class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-secondary px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1d2939] disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-700"
             [disabled]="!product().inStock"
             (click)="buyNow()"
           >
@@ -160,7 +160,7 @@
         <div class="mt-2.5 flex gap-2.5">
           <button
             type="button"
-            class="flex flex-1 items-center justify-center gap-2 rounded-lg border border-gray-200 px-4 py-2.5 text-xs font-semibold text-gray-600 transition hover:border-emerald-300 hover:text-emerald-600"
+            class="flex flex-1 items-center justify-center gap-2 rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-600 transition hover:border-emerald-300 hover:text-emerald-600"
             (click)="toggleWishlist()"
           >
             <i
@@ -212,12 +212,12 @@
       <div class="flex overflow-x-auto border-b border-gray-100">
         <button
           type="button"
-          class="flex shrink-0 items-center gap-2 border-b-2 px-5 py-3.5 text-xs font-semibold transition"
+          class="flex shrink-0 items-center gap-2 border-b-2 px-5 py-3.5 text-sm font-semibold transition"
           [class.border-emerald-600]="tab() === 'details'"
           [class.bg-emerald-50/60]="tab() === 'details'"
           [class.text-emerald-700]="tab() === 'details'"
           [class.border-transparent]="tab() !== 'details'"
-          [class.text-gray-500]="tab() !== 'details'"
+          [class.text-gray-600]="tab() !== 'details'"
           (click)="setTab('details')"
         >
           <i class="fa-solid fa-circle-info text-[11px]"></i>
@@ -225,12 +225,12 @@
         </button>
         <button
           type="button"
-          class="flex shrink-0 items-center gap-2 border-b-2 px-5 py-3.5 text-xs font-semibold transition"
+          class="flex shrink-0 items-center gap-2 border-b-2 px-5 py-3.5 text-sm font-semibold transition"
           [class.border-emerald-600]="tab() === 'reviews'"
           [class.bg-emerald-50/60]="tab() === 'reviews'"
           [class.text-emerald-700]="tab() === 'reviews'"
           [class.border-transparent]="tab() !== 'reviews'"
-          [class.text-gray-500]="tab() !== 'reviews'"
+          [class.text-gray-600]="tab() !== 'reviews'"
           (click)="setTab('reviews')"
         >
           <i class="fa-solid fa-star text-[11px]"></i>
@@ -238,12 +238,12 @@
         </button>
         <button
           type="button"
-          class="flex shrink-0 items-center gap-2 border-b-2 px-5 py-3.5 text-xs font-semibold transition"
+          class="flex shrink-0 items-center gap-2 border-b-2 px-5 py-3.5 text-sm font-semibold transition"
           [class.border-emerald-600]="tab() === 'shipping'"
           [class.bg-emerald-50/60]="tab() === 'shipping'"
           [class.text-emerald-700]="tab() === 'shipping'"
           [class.border-transparent]="tab() !== 'shipping'"
-          [class.text-gray-500]="tab() !== 'shipping'"
+          [class.text-gray-600]="tab() !== 'shipping'"
           (click)="setTab('shipping')"
         >
           <i class="fa-solid fa-truck-fast text-[11px]"></i>
